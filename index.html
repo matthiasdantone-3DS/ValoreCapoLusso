@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valore Capo Lusso - Vale il prezzo?</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Valore<span>Capo</span>Lusso</div>
+  <nav>
+    <button data-view="home" class="navbtn active">Home</button>
+    <button data-view="eval" class="navbtn">Valuta</button>
+    <button data-view="history" class="navbtn">Storico</button>
+    <button data-view="account" class="navbtn">Account</button>
+    <button data-view="about" class="navbtn">Info</button>
+  </nav>
+</header>
+
+<main>
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <h1>Vale il prezzo?</h1>
+      <p>Scopri se un capo di lusso vale davvero quanto costa. Pesiamo materiali, manifattura, storia del marchio, quanto tiene il valore nel tempo e il prezzo dell'usato. E ti mostriamo alternative migliori a qualità simile.</p>
+      <button class="cta" data-view="eval">Inizia la valutazione</button>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>Materiali</h3><p>Qualità delle materie prime e dei tessuti.</p></div>
+      <div class="card"><h3>Manifattura</h3><p>Artigianale o industriale, paese di produzione.</p></div>
+      <div class="card"><h3>Storia del marchio</h3><p>Reputazione, heritage, riconoscibilità.</p></div>
+      <div class="card"><h3>Valore nel tempo</h3><p>Quanto tiene il prezzo negli anni.</p></div>
+      <div class="card"><h3>Prezzo dell'usato</h3><p>Mercato secondario reale.</p></div>
+      <div class="card"><h3>Verdetto</h3><p>Vale, non vale, o dipende.</p></div>
+    </div>
+  </section>
+
+  <section id="view-eval" class="view">
+    <h2>Valuta un capo</h2>
+    <form id="evalForm" class="form">
+      <label>Marchio
+        <select id="brand" required></select>
+      </label>
+      <label>Capo (dal database)
+        <select id="itemSelect"></select>
+      </label>
+      <p class="hint">Oppure inserisci un capo personalizzato:</p>
+      <label>Nome capo <input id="name" type="text" placeholder="es. Borsa a spalla"></label>
+      <label>Categoria
+        <select id="category"></select>
+      </label>
+      <label>Prezzo di listino (€) <input id="retail" type="number" min="1" step="1" required></label>
+      <label>Prezzo dell'usato (€) <input id="resale" type="number" min="0" step="1" placeholder="opzionale"></label>
+      <label>Materiali <textarea id="materials" placeholder="es. Pelle pieno fiore"></textarea></label>
+      <label>Manifattura <textarea id="mfg" placeholder="es. Artigianale, Italia"></textarea></label>
+      <button type="submit" class="cta">Valuta</button>
+    </form>
+    <div id="result" class="result hidden"></div>
+  </section>
+
+  <section id="view-history" class="view">
+    <h2>Storico valutazioni</h2>
+    <div id="historyList" class="history"></div>
+    <p id="historyEmpty" class="hint">Nessuna valutazione salvata. Accedi per salvare.</p>
+  </section>
+
+  <section id="view-account" class="view">
+    <h2>Account</h2>
+    <div id="accountStatus"></div>
+    <div class="authbox">
+      <h3>Accedi</h3>
+      <form id="loginForm" class="form">
+        <label>Username <input id="lUser" type="text" required></label>
+        <label>Password <input id="lPass" type="password" required></label>
+        <button type="submit" class="cta">Accedi</button>
+      </form>
+    </div>
+    <div class="authbox">
+      <h3>Registrati</h3>
+      <form id="regForm" class="form">
+        <label>Username <input id="rUser" type="text" required></label>
+        <label>Password <input id="rPass" type="password" required></label>
+        <button type="submit" class="cta secondary">Registrati</button>
+      </form>
+      <p class="hint">Le password sono salvate solo come hash (bcrypt, salt automatico).</p>
+    </div>
+  </section>
+
+  <section id="view-about" class="view">
+    <h2>Info</h2>
+    <p>Valore Capo Lusso è un'app didattica creata per Matthias Dantone, studente dell'Istituto Tecnico Buonarroti di Trento.</p>
+    <p>I punteggi sono indicativi e basati su reputazione di settore e mercato secondario. Non costituiscono consulenza finanziaria.</p>
+    <p>Sicurezza: le password sono hashate con bcrypt (cost 10) e salvate in localStorage. Nessuna chiave o segreto è nel codice del browser.</p>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Valore Capo Lusso · Trento</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bcryptjs@2.4.3/dist/bcrypt.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/evaluator.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
